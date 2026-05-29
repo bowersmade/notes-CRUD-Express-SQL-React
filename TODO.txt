@@ -1,0 +1,56 @@
+NOTES-CRUD TODO LIST
+====================
+
+BACKEND
+-------
+[x] Move PORT to a .env file
+    - Create config/.env with PORT=3001
+    - Read with process.env.PORT using the dotenv package
+    - Add .env to .gitignore
+
+[ ] Replace console with a proper logger
+    - Install winston or pino
+    - Replace all console.info/console.error calls
+    - Proper loggers can be silenced in production and include timestamps
+
+[x] Add try/catch error handling to GET route
+    - get.ts is the only route still missing a try/catch
+
+
+FRONTEND
+--------
+[ ] Add try/catch error handling to all frontend API calls
+    - Wrap axios calls in try/catch in api/notes.ts
+    - Use axios.isAxiosError() to distinguish HTTP errors from unexpected errors
+
+
+FUTURE / STRETCH GOALS
+-----------------------
+[ ] Refactor to layered architecture (routes -> services -> repos)
+    - Once all 4 routes are working end to end
+    - Split into: route handlers, service layer (business logic), repo layer (DB queries)
+    - Makes the codebase scalable and easier to swap databases
+
+[ ] Migrate from SQLite to PostgreSQL
+    - Once comfortable with SQL and the app works end to end
+    - Swap better-sqlite3 for the pg package
+    - Connect to a real PostgreSQL server
+    - SQL queries stay mostly the same
+
+
+COMPLETED
+---------
+[x] GET /api/notes route
+[x] POST /api/notes route
+[x] PUT /api/notes/:id route (update a note)
+[x] DELETE /api/notes/:id route
+[x] Validation middleware (express-validator)
+[x] Validators for POST, PUT, DELETE routes
+[x] SQLite database setup (better-sqlite3)
+[x] ESLint + Prettier for backend and frontend
+[x] VS Code auto-fix on save
+[x] Vite proxy configured (frontend port 3000 -> backend port 3001)
+[x] Axios installed and wired up in frontend
+[x] All 4 frontend API functions wired up (GET, POST, PUT, DELETE)
+[x] Edit modal with pre-filled note data
+[x] Tailwind CSS styling
